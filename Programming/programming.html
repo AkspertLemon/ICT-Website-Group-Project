@@ -1,6 +1,177 @@
-<html>
-	<head>
-	</head>
-	<body>Hello World!
-	</body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Programming Fundamentals</title>
+	<link rel="stylesheet" href="../styleSubject.css">
+</head>
+<body>
+	<div class="layout">
+		<div class="sidebar">
+			<h1><a href="../index.html">Programming Fundamentals</a></h1>
+			<a class="topic" href="#variables">Variables and Data Types</a>
+			<a class="topic" href="#conditions">Conditions (if / else)</a>
+			<a class="topic" href="#loops">Loops</a>
+			<a class="topic" href="#functions">Functions</a>
+
+			<a class="home-button" href="../index.html">&larr; Back to Home</a>
+		</div>
+
+		<div class="content">
+
+			<!-- ===== Variables and Data Types ===== -->
+			<div class="section" id="variables">
+				<h2>Variables and Data Types</h2>
+				<p>A <b>variable</b> is a named box in the computer's memory that stores a value.
+				You give it a name so you can use and change that value later in your program.</p>
+
+				<pre><code>int age = 18;
+float height = 5.9;
+char grade = 'A';
+string name = "Ali";</code></pre>
+
+				<h3>Common data types</h3>
+				<table>
+					<tr><th>Type</th><th>What it stores</th><th>Example</th></tr>
+					<tr><td><code>int</code></td><td>Whole numbers</td><td>42, -7, 0</td></tr>
+					<tr><td><code>float</code> / <code>double</code></td><td>Decimal numbers</td><td>3.14, -0.5</td></tr>
+					<tr><td><code>char</code></td><td>A single character</td><td>'A', '9', '#'</td></tr>
+					<tr><td><code>string</code></td><td>Text (many characters)</td><td>"Hello"</td></tr>
+					<tr><td><code>bool</code></td><td>True or false</td><td>true, false</td></tr>
+				</table>
+
+				<h3>Rules for naming variables</h3>
+				<ul>
+					<li>Names can contain letters, digits and underscores (<code>_</code>).</li>
+					<li>A name cannot start with a digit: <code>2total</code> is not allowed.</li>
+					<li>Names are case-sensitive: <code>Age</code> and <code>age</code> are different.</li>
+					<li>You cannot use keywords such as <code>int</code> or <code>if</code> as names.</li>
+				</ul>
+			</div>
+
+			<!-- ===== Conditions ===== -->
+			<div class="section" id="conditions">
+				<h2>Conditions (if / else)</h2>
+				<p>Conditions let a program make <b>decisions</b>. The program checks if something is
+				true and runs different code depending on the answer.</p>
+
+				<pre><code>int marks = 72;
+
+if (marks &gt;= 50) {
+    cout &lt;&lt; "You passed!";
+} else {
+    cout &lt;&lt; "You failed.";
+}</code></pre>
+
+				<h3>else if: checking more than one condition</h3>
+				<pre><code>if (marks &gt;= 85) {
+    cout &lt;&lt; "Grade A";
+} else if (marks &gt;= 70) {
+    cout &lt;&lt; "Grade B";
+} else if (marks &gt;= 50) {
+    cout &lt;&lt; "Grade C";
+} else {
+    cout &lt;&lt; "Fail";
+}</code></pre>
+
+				<h3>Comparison and logical operators</h3>
+				<table>
+					<tr><th>Operator</th><th>Meaning</th></tr>
+					<tr><td><code>==</code></td><td>Equal to</td></tr>
+					<tr><td><code>!=</code></td><td>Not equal to</td></tr>
+					<tr><td><code>&gt;</code> &nbsp; <code>&lt;</code></td><td>Greater than / less than</td></tr>
+					<tr><td><code>&gt;=</code> &nbsp; <code>&lt;=</code></td><td>Greater or equal / less or equal</td></tr>
+					<tr><td><code>&amp;&amp;</code></td><td>AND: both must be true</td></tr>
+					<tr><td><code>||</code></td><td>OR: at least one must be true</td></tr>
+					<tr><td><code>!</code></td><td>NOT: flips true and false</td></tr>
+				</table>
+			</div>
+
+			<!-- ===== Loops ===== -->
+			<div class="section" id="loops">
+				<h2>Loops</h2>
+				<p>A <b>loop</b> repeats a block of code many times, so you don't have to write the
+				same lines over and over.</p>
+
+				<h3>for loop</h3>
+				<p>Used when you know how many times to repeat.</p>
+				<pre><code>for (int i = 1; i &lt;= 5; i++) {
+    cout &lt;&lt; i &lt;&lt; " ";
+}
+// Output: 1 2 3 4 5</code></pre>
+
+				<h3>while loop</h3>
+				<p>Repeats as long as a condition stays true.</p>
+				<pre><code>int count = 3;
+while (count &gt; 0) {
+    cout &lt;&lt; count &lt;&lt; " ";
+    count--;
+}
+// Output: 3 2 1</code></pre>
+
+				<h3>do-while loop</h3>
+				<p>Like a while loop, but the code always runs at least once because the
+				condition is checked at the end.</p>
+				<pre><code>int n = 10;
+do {
+    cout &lt;&lt; n;
+} while (n &lt; 5);
+// Output: 10  (runs once even though 10 &lt; 5 is false)</code></pre>
+
+				<p><b>Careful:</b> if the condition never becomes false, the loop never stops.
+				This is called an <i>infinite loop</i>.</p>
+			</div>
+
+			<!-- ===== Functions ===== -->
+			<div class="section" id="functions">
+				<h2>Functions</h2>
+				<p>A <b>function</b> is a named block of code that does one job. You write it once and
+				can <i>call</i> it whenever you need it. This keeps programs short and organised.</p>
+
+				<pre><code>int add(int a, int b) {
+    return a + b;
+}
+
+int main() {
+    int result = add(4, 6);
+    cout &lt;&lt; result;   // Output: 10
+}</code></pre>
+
+				<h3>Parts of a function</h3>
+				<ul>
+					<li><b>Return type</b>: the type of value it gives back (<code>int</code> above).
+					Use <code>void</code> if it returns nothing.</li>
+					<li><b>Name</b>: what you call it by (<code>add</code>).</li>
+					<li><b>Parameters</b>: the inputs it receives (<code>int a, int b</code>).</li>
+					<li><b>Body</b>: the code inside the curly braces <code>{ }</code>.</li>
+					<li><b>return</b>: sends the answer back to where the function was called.</li>
+				</ul>
+
+				<h3>A function that returns nothing</h3>
+				<pre><code>void greet(string name) {
+    cout &lt;&lt; "Hello, " &lt;&lt; name &lt;&lt; "!";
+}
+
+greet("Sara");   // Output: Hello, Sara!</code></pre>
+			</div>
+
+			<!-- ===== Shown when no topic is selected (must stay last) ===== -->
+			<div class="welcome">
+				<h2>Welcome to Programming Fundamentals</h2>
+				<p>Programming is giving a computer step-by-step instructions to solve a problem.
+				These lessons cover the building blocks that almost every programming language shares.
+				The examples are written in C++.</p>
+				<p>Pick a topic from the menu on the left to get started:</p>
+				<ul>
+					<li><b>Variables and Data Types</b>: storing information</li>
+					<li><b>Conditions</b>: making decisions</li>
+					<li><b>Loops</b>: repeating actions</li>
+					<li><b>Functions</b>: reusing blocks of code</li>
+				</ul>
+			</div>
+
+		</div>
+	</div>
+</body>
 </html>
