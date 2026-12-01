@@ -1,6 +1,132 @@
+
+<!DOCTYPE html>
 <html>
-	<head>
-	</head>
-	<body>Hello World!
-	</body>
+<head>
+    <title>Physics Learning</title>
+    <link rel="stylesheet" href="physics.css">
+</head>
+
+<body>
+
+    <div class="physics-section">
+
+        <h1>Learn Physics</h1>
+
+        <p class="intro">
+            Welcome to Physics Learning!
+            Explore important physics concepts,
+            understand formulas and improve your knowledge.
+        </p>
+
+        <h2>Physics Topics</h2>
+
+        <div class="topics">
+
+            <div class="topic-card">
+
+                <h3>Motion</h3>
+
+                <p>
+                    Motion is the change in position
+                    of an object with respect to time.
+                </p>
+
+                <h4>Important Formulas</h4>
+
+                <p>Speed = Distance / Time</p>
+
+                <p>Velocity = Displacement / Time</p>
+
+                <p>Acceleration = Change in Velocity / Time</p>
+
+                <button onclick="showMotion()">
+                    Learn More
+                </button>
+
+                <p id="motion-info" class="extra-info"></p>
+
+            </div>
+
+
+            <div class="topic-card">
+
+                <h3>Newton's Laws</h3>
+
+                <p>
+                    Newton's laws explain the relationship
+                    between force and motion.
+                </p>
+
+                <h4>Important Formula</h4>
+
+                <p>Force = Mass × Acceleration</p>
+
+                <p>F = ma</p>
+
+                <button onclick="showNewton()">
+                    Learn More
+                </button>
+
+                <p id="newton-info" class="extra-info"></p>
+
+            </div>
+
+
+            <div class="topic-card">
+
+                <h3>Work and Energy</h3>
+
+                <p>
+                    Work is done when a force moves
+                    an object through a distance.
+                </p>
+
+                <h4>Important Formulas</h4>
+
+                <p>Work = Force × Distance</p>
+
+                <p>Kinetic Energy = 1/2 × mv²</p>
+				
+                <button onclick="showEnergy()">
+                    Learn More
+                </button>
+
+                <p id="energy-info" class="extra-info"></p>
+
+            </div>
+
+
+            <div class="topic-card">
+
+                <h3>Electricity</h3>
+
+                <p>
+                    Electricity deals with electric
+                    charges, current and voltage.
+                </p>
+
+                <h4>Important Formula</h4>
+
+                <p>V = IR</p>
+
+                <p>Voltage = Current × Resistance</p>
+
+                <button onclick="showElectricity()">
+                    Learn More
+                </button>
+
+                <p id="electricity-info" class="extra-info"></p>
+
+            </div>
+
+        </div>
+
+    </div>
+    <div style="display: flex;justify-content: center;">
+        <h3><a href="../index.html" id="home">Back to home</a></h3>
+    </div>
+
+    <script src="physics.js"></script>
+
+</body>
 </html>

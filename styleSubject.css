@@ -11,8 +11,10 @@ body {
     min-height: 100%;
     font-family: 'Inter', Arial, sans-serif;
     color: #111;
-    /* yellow glow at the top fading to green-grey edges */
-    background: radial-gradient(ellipse at top, #f0dc96 0%, #c4c495 35%, #85a59a 75%);
+    /* doodle pattern (transparent PNG) over a yellow glow at the top fading to green-grey edges */
+    background:
+        url("BG.png") repeat,
+        radial-gradient(ellipse at top, #f0dc96 0%, #c4c495 35%, #85a59a 75%);
     background-attachment: fixed;
 }
 
@@ -91,6 +93,8 @@ body {
 /* right side content area */
 .content {
     flex-grow: 1;
+    /* lets wide code/maths boxes scroll instead of stretching the page */
+    min-width: 0;
     min-height: calc(100vh - 80px);
     background-color: #d9d9d9;
     border-radius: 25px;
@@ -165,4 +169,80 @@ th {
 
 .section:target ~ .welcome {
     display: none;
+}
+
+/* ===== maths formatting ===== */
+/* a block of worked maths, one step per line */
+.math {
+    margin: 12px 0;
+    padding: 12px 20px;
+    background-color: #ececec;
+    border-left: 4px solid #5d8ea0;
+    border-radius: 6px;
+    font-family: 'Cambria Math', Cambria, 'Times New Roman', serif;
+    font-size: 20px;
+    line-height: 2.2;
+    /* keep each step on one line; scroll sideways on small screens */
+    white-space: nowrap;
+    overflow-x: auto;
+}
+
+/* the final line of a worked example */
+.math .answer {
+    font-weight: bold;
+    color: #1d4f61;
+}
+
+/* inline maths inside normal text or tables */
+.m {
+    font-family: 'Cambria Math', Cambria, 'Times New Roman', serif;
+}
+
+/* integral sign */
+.int {
+    font-size: 1.5em;
+    vertical-align: middle;
+    line-height: 1;
+}
+
+/* stacked fraction: <span class="frac"><span>top</span><span>bottom</span></span> */
+.frac {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    margin: 0 3px;
+    line-height: 1.3;
+}
+
+.frac > span:first-child {
+    border-bottom: 1px solid currentColor;
+    padding: 0 3px 1px;
+}
+
+.frac > span:last-child {
+    padding: 1px 3px 0;
+}
+
+/* tall bars around a fraction, e.g. ln| a/b | */
+.big {
+    font-size: 1.8em;
+    vertical-align: middle;
+    line-height: 1;
+}
+
+/* picture next to a table */
+.figure-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 30px;
+    margin: 10px 0;
+}
+
+.figure {
+    max-width: 280px;
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.25);
 }

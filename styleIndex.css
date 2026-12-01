@@ -12,7 +12,10 @@ body {
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
     text-align: center;
     color: #111;
-    background: radial-gradient(ellipse at center, #f0dc96 0%, #b4bf9a 55%, #5d8ea0 100%);
+    /* doodle pattern (transparent PNG) layered on top of the gradient */
+    background:
+        url("BG.png") repeat,
+        radial-gradient(ellipse at center, #f0dc96 0%, #b4bf9a 55%, #5d8ea0 100%);
     background-attachment: fixed;
 }
 
@@ -26,7 +29,7 @@ h1 {
 .subjects {
     display: flex;
     justify-content: center;
-    flex-wrap: wrap;
+    /* flex-wrap: wrap; */
     gap: 80px;
     margin-top: 90px;
 }

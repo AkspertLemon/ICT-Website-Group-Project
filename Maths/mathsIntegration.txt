@@ -1,0 +1,32 @@
+Basic law:
+Derivative of inside function is present outside
+
+U-Sub:
+Example:
+sec(ln(x)).tan(ln(x))  /x       u=ln(x)     ans: sec(ln(x))+c
+
+
+By-Parts:
+Integral of uv
+
+|uv| - integral(v du)
+
+Example:
+xcos(x) - ILATE
+
+ALSO show the easier table method for function x²e⁻ˣ. The table is a picture provided called tableIntegral.jpeg
+
+Reduction Formula:
+
+Just show the equation of sinⁿ(x) and cosⁿ(x) integral where n>2
+Display on question sin³(x)
+
+Trignometric Sub:
+Show the 3 substitutions
+Question: x²/sqrt(5+x²)
+
+convert the answer back in terms of x.
+
+Partial Fractions:
+(1+x)/(3-x²)(x+2)²
+

@@ -14,6 +14,7 @@
 			<a class="topic" href="#conditions">Conditions (if / else)</a>
 			<a class="topic" href="#loops">Loops</a>
 			<a class="topic" href="#functions">Functions</a>
+			<a class="topic" href="#DMA">DMA</a>
 
 			<a class="home-button" href="../index.html">&larr; Back to Home</a>
 		</div>
@@ -26,10 +27,13 @@
 				<p>A <b>variable</b> is a named box in the computer's memory that stores a value.
 				You give it a name so you can use and change that value later in your program.</p>
 
-				<pre><code>int age = 18;
+				<pre><code>#include &lt;stdbool.h&gt;   // needed for bool, true and false
+
+int age = 18;
 float height = 5.9;
 char grade = 'A';
-string name = "Ali";</code></pre>
+char name[] = "Ali";      // C has no string type: text is an array of char
+bool isStudent = true;</code></pre>
 
 				<h3>Common data types</h3>
 				<table>
@@ -37,9 +41,28 @@ string name = "Ali";</code></pre>
 					<tr><td><code>int</code></td><td>Whole numbers</td><td>42, -7, 0</td></tr>
 					<tr><td><code>float</code> / <code>double</code></td><td>Decimal numbers</td><td>3.14, -0.5</td></tr>
 					<tr><td><code>char</code></td><td>A single character</td><td>'A', '9', '#'</td></tr>
-					<tr><td><code>string</code></td><td>Text (many characters)</td><td>"Hello"</td></tr>
-					<tr><td><code>bool</code></td><td>True or false</td><td>true, false</td></tr>
+					<tr><td><code>char[]</code></td><td>Text (an array of characters)</td><td>"Hello"</td></tr>
+					<tr><td><code>bool</code></td><td>True or false (needs <code>stdbool.h</code>)</td><td>true, false</td></tr>
 				</table>
+
+				<h3>Printing variables with printf</h3>
+				<p><code>printf</code> comes from <code>stdio.h</code>. Inside the text you put a
+				<b>format specifier</b> where each value should appear.</p>
+				<pre><code>#include &lt;stdio.h&gt;
+
+printf("Age: %d\n", age);         // Age: 18
+printf("Height: %.1f\n", height); // Height: 5.9
+printf("Grade: %c\n", grade);     // Grade: A
+printf("Name: %s\n", name);       // Name: Ali</code></pre>
+				<table>
+					<tr><th>Specifier</th><th>Used for</th></tr>
+					<tr><td><code>%d</code></td><td><code>int</code></td></tr>
+					<tr><td><code>%f</code></td><td><code>float</code> / <code>double</code></td></tr>
+					<tr><td><code>%c</code></td><td><code>char</code></td></tr>
+					<tr><td><code>%s</code></td><td>Text (<code>char[]</code>)</td></tr>
+					<tr><td><code>%p</code></td><td>A memory address (pointer)</td></tr>
+				</table>
+				<p><code>\n</code> moves the output to a new line.</p>
 
 				<h3>Rules for naming variables</h3>
 				<ul>
@@ -48,6 +71,10 @@ string name = "Ali";</code></pre>
 					<li>Names are case-sensitive: <code>Age</code> and <code>age</code> are different.</li>
 					<li>You cannot use keywords such as <code>int</code> or <code>if</code> as names.</li>
 				</ul>
+				<h3>Standard Variable Naming</h3>
+				<h4 style="margin: 0px;">Camel Casing</h4>
+				<p style="margin: 0px;">First word first letter lower case, remaining words first letter capital<br>Example:</p>
+				<p style="margin: 0px;"><code>countNum, sumPrice, stdID</code></p>
 			</div>
 
 			<!-- ===== Conditions ===== -->
@@ -59,20 +86,20 @@ string name = "Ali";</code></pre>
 				<pre><code>int marks = 72;
 
 if (marks &gt;= 50) {
-    cout &lt;&lt; "You passed!";
+    printf("You passed!");   // printf is a function from stdio.h
 } else {
-    cout &lt;&lt; "You failed.";
+    printf("You failed!");
 }</code></pre>
 
 				<h3>else if: checking more than one condition</h3>
 				<pre><code>if (marks &gt;= 85) {
-    cout &lt;&lt; "Grade A";
+    printf("Grade A");
 } else if (marks &gt;= 70) {
-    cout &lt;&lt; "Grade B";
+    printf("Grade B");
 } else if (marks &gt;= 50) {
-    cout &lt;&lt; "Grade C";
+    printf("Grade C");
 } else {
-    cout &lt;&lt; "Fail";
+    printf("Fail");
 }</code></pre>
 
 				<h3>Comparison and logical operators</h3>
@@ -97,7 +124,7 @@ if (marks &gt;= 50) {
 				<h3>for loop</h3>
 				<p>Used when you know how many times to repeat.</p>
 				<pre><code>for (int i = 1; i &lt;= 5; i++) {
-    cout &lt;&lt; i &lt;&lt; " ";
+    printf("%d ", i);
 }
 // Output: 1 2 3 4 5</code></pre>
 
@@ -105,7 +132,7 @@ if (marks &gt;= 50) {
 				<p>Repeats as long as a condition stays true.</p>
 				<pre><code>int count = 3;
 while (count &gt; 0) {
-    cout &lt;&lt; count &lt;&lt; " ";
+    printf("%d ", count);
     count--;
 }
 // Output: 3 2 1</code></pre>
@@ -115,7 +142,7 @@ while (count &gt; 0) {
 				condition is checked at the end.</p>
 				<pre><code>int n = 10;
 do {
-    cout &lt;&lt; n;
+    printf("%d", n);
 } while (n &lt; 5);
 // Output: 10  (runs once even though 10 &lt; 5 is false)</code></pre>
 
@@ -129,13 +156,16 @@ do {
 				<p>A <b>function</b> is a named block of code that does one job. You write it once and
 				can <i>call</i> it whenever you need it. This keeps programs short and organised.</p>
 
-				<pre><code>int add(int a, int b) {
+				<pre><code>#include &lt;stdio.h&gt;
+
+int add(int a, int b) {
     return a + b;
 }
 
 int main() {
     int result = add(4, 6);
-    cout &lt;&lt; result;   // Output: 10
+    printf("%d", result);   // Output: 10
+    return 0;
 }</code></pre>
 
 				<h3>Parts of a function</h3>
@@ -149,11 +179,142 @@ int main() {
 				</ul>
 
 				<h3>A function that returns nothing</h3>
-				<pre><code>void greet(string name) {
-    cout &lt;&lt; "Hello, " &lt;&lt; name &lt;&lt; "!";
+				<pre><code>void greet(char name[]) {
+    printf("Hello, %s!", name);
 }
 
 greet("Sara");   // Output: Hello, Sara!</code></pre>
+			</div>
+
+			<div class="section" id="DMA">
+				<h2>Dynamic Memory Allocation (DMA)</h2>
+				<p>Normal variables created inside a function live on the <b>stack</b>. They are
+				deleted automatically as soon as the function ends, and the size of an array must be
+				fixed when you write the program.</p>
+				<p>Sometimes that is not enough: we may only find out how big an array needs to be while
+				the program is running, we may need to grow or shrink it later, or we may want data to
+				outlive the function that created it. To solve this we use <b>dynamic memory allocation</b>:
+				we ask for memory from the <b>heap</b> ourselves, use it through a <b>pointer</b>, and give
+				it back when we are finished.</p>
+
+				<h3>Pointers in one minute</h3>
+				<p>A <b>pointer</b> is a variable that stores a memory <i>address</i> instead of a value.
+				DMA functions give you back a pointer to the memory they reserved.</p>
+				<pre><code>int x = 5;
+int *p = &amp;x;      // p stores the address of x  (&amp; = "address of")
+
+printf("%d", *p); // Output: 5  (* = "value at that address")</code></pre>
+
+				<h3>The four DMA functions</h3>
+				<p>All four come from <code>stdlib.h</code>.</p>
+				<table>
+					<tr><th>Function</th><th>What it does</th></tr>
+					<tr><td><code>malloc(size)</code></td><td>Reserves <code>size</code> bytes. The memory is not cleared (contains garbage values).</td></tr>
+					<tr><td><code>calloc(n, size)</code></td><td>Reserves space for <code>n</code> items of <code>size</code> bytes each and sets every byte to 0.</td></tr>
+					<tr><td><code>realloc(ptr, newSize)</code></td><td>Changes the size of memory you already reserved (grow or shrink), keeping the old values.</td></tr>
+					<tr><td><code>free(ptr)</code></td><td>Gives the memory back so it can be reused.</td></tr>
+				</table>
+				<p>Use <code>sizeof</code> to get the size of a type in bytes, e.g. <code>sizeof(int)</code>
+				is usually 4. If there is not enough memory, these functions return <code>NULL</code>,
+				so always check before using the pointer.</p>
+
+				<h3>malloc: an array whose size is chosen at run time</h3>
+				<pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main() {
+    int n;
+    printf("How many numbers? ");
+    scanf("%d", &amp;n);
+
+    int *arr = malloc(n * sizeof(int));   // space for n ints
+    if (arr == NULL) {
+        printf("Not enough memory!");
+        return 1;
+    }
+
+    for (int i = 0; i &lt; n; i++) {
+        arr[i] = i * 10;                  // use it like a normal array
+    }
+
+    for (int i = 0; i &lt; n; i++) {
+        printf("%d ", arr[i]);
+    }
+    // Input 4 -&gt; Output: 0 10 20 30
+
+    free(arr);       // give the memory back
+    arr = NULL;      // good habit: the old address is no longer valid
+    return 0;
+}</code></pre>
+
+				<h3>calloc: memory that starts at zero</h3>
+				<pre><code>int *scores = calloc(5, sizeof(int));   // 5 ints, all set to 0
+
+for (int i = 0; i &lt; 5; i++) {
+    printf("%d ", scores[i]);
+}
+// Output: 0 0 0 0 0
+
+free(scores);</code></pre>
+
+				<h3>realloc: changing the size</h3>
+				<pre><code>int *arr = malloc(3 * sizeof(int));
+arr[0] = 1; arr[1] = 2; arr[2] = 3;
+
+// Need room for 5 numbers now
+int *bigger = realloc(arr, 5 * sizeof(int));
+if (bigger != NULL) {
+    arr = bigger;      // only replace arr if realloc worked
+    arr[3] = 4;
+    arr[4] = 5;
+}
+
+for (int i = 0; i &lt; 5; i++) {
+    printf("%d ", arr[i]);
+}
+// Output: 1 2 3 4 5
+
+free(arr);</code></pre>
+				<p>The result of <code>realloc</code> is stored in a separate pointer first: if it
+				fails it returns <code>NULL</code>, and writing that straight into <code>arr</code>
+				would lose the original memory.</p>
+
+				<h3>Keeping data after a function ends</h3>
+				<p>Heap memory stays until you call <code>free</code>, so a function can create an
+				array and return it safely. A normal local array would be deleted when the function ends.</p>
+				<pre><code>int *makeArray(int size) {
+    int *a = malloc(size * sizeof(int));
+    if (a == NULL) {
+        return NULL;
+    }
+    for (int i = 0; i &lt; size; i++) {
+        a[i] = i + 1;
+    }
+    return a;           // still valid after the function ends
+}
+
+int main() {
+    int *nums = makeArray(4);
+    if (nums != NULL) {
+        printf("%d", nums[3]);   // Output: 4
+        free(nums);              // the caller is now responsible for freeing it
+    }
+    return 0;
+}</code></pre>
+
+				<h3>Common mistakes</h3>
+				<ul>
+					<li><b>Memory leak</b>: forgetting to call <code>free</code>. The memory stays
+					reserved until the program ends, and a long-running program can run out of memory.</li>
+					<li><b>Dangling pointer</b>: using a pointer after <code>free</code>. The memory no
+					longer belongs to you, so set the pointer to <code>NULL</code> after freeing it.</li>
+					<li><b>Double free</b>: calling <code>free</code> twice on the same pointer. This can
+					crash the program.</li>
+					<li><b>Not checking for NULL</b>: if allocation fails and you use the pointer anyway,
+					the program crashes.</li>
+					<li><b>Going out of bounds</b>: <code>malloc(5 * sizeof(int))</code> gives exactly
+					5 ints (indexes 0 to 4). Writing to <code>arr[5]</code> is an error.</li>
+				</ul>
 			</div>
 
 			<!-- ===== Shown when no topic is selected (must stay last) ===== -->
@@ -161,13 +322,14 @@ greet("Sara");   // Output: Hello, Sara!</code></pre>
 				<h2>Welcome to Programming Fundamentals</h2>
 				<p>Programming is giving a computer step-by-step instructions to solve a problem.
 				These lessons cover the building blocks that almost every programming language shares.
-				The examples are written in C++.</p>
+				The examples are written in C.</p>
 				<p>Pick a topic from the menu on the left to get started:</p>
 				<ul>
 					<li><b>Variables and Data Types</b>: storing information</li>
 					<li><b>Conditions</b>: making decisions</li>
 					<li><b>Loops</b>: repeating actions</li>
 					<li><b>Functions</b>: reusing blocks of code</li>
+					<li><b>DMA</b>: reserving and freeing memory while the program runs</li>
 				</ul>
 			</div>
 

@@ -10,15 +10,344 @@
 	<div class="layout">
 		<div class="sidebar">
 			<h1><a href="../index.html">Calculus &amp; Geometry</a></h1>
-			<a class="topic" href="#">Basic Algebra</a>
-			<a class="topic" href="#">Curves and graphs</a>
-			<a class="topic" href="#">Derivations</a>
-			<a class="topic" href="#">Integrals</a>
+			<a class="topic" href="#basic">Integration basic law</a>
+			<a class="topic" href="#usub">U-Substitution</a>
+			<a class="topic" href="#parts">By Parts</a>
+			<a class="topic" href="#reduction">Reduction formula</a>
+			<a class="topic" href="#trigsub">Trigonometric substitution</a>
+			<a class="topic" href="#partial">Partial Fraction</a>
 
 			<a class="home-button" href="../index.html">&larr; Back to Home</a>
 		</div>
 
 		<div class="content">
+
+			<!-- ===== Basic law ===== -->
+			<div class="section" id="basic">
+				<h2>Integration Basic Law</h2>
+				<p><b>Integration</b> is the reverse of differentiation. If differentiating
+				<i>F</i>(<i>x</i>) gives <i>f</i>(<i>x</i>), then integrating <i>f</i>(<i>x</i>)
+				gives back <i>F</i>(<i>x</i>) + <i>C</i>. The <i>C</i> is the constant of integration,
+				because the derivative of any constant is 0.</p>
+
+				<h3>The basic law</h3>
+				<p>If the <b>derivative of the inside function is present outside</b>, you can
+				integrate the outer function straight away and keep the inside the same:</p>
+				<div class="math">
+					<span class="int">&int;</span> f&prime;(g(x)) &middot; g&prime;(x) dx = f(g(x)) + C
+				</div>
+				<p>Two very common forms of this law:</p>
+				<div class="math">
+					<div><span class="int">&int;</span> [f(x)]<sup>n</sup> &middot; f&prime;(x) dx =
+						<span class="frac"><span>[f(x)]<sup>n+1</sup></span><span>n + 1</span></span> + C</div>
+					<div><span class="int">&int;</span>
+						<span class="frac"><span>f&prime;(x)</span><span>f(x)</span></span> dx = ln|f(x)| + C</div>
+				</div>
+
+				<h3>Example</h3>
+				<p>In <span class="m">&int; 2x cos(x<sup>2</sup>) dx</span> the inside function is
+				x<sup>2</sup>, and its derivative 2x is already outside:</p>
+				<div class="math">
+					<div><span class="int">&int;</span> 2x cos(x<sup>2</sup>) dx = sin(x<sup>2</sup>) + C</div>
+				</div>
+
+				<h3>Standard integrals</h3>
+				<table>
+					<tr><th>Function</th><th>Integral</th></tr>
+					<tr><td class="m">x<sup>n</sup> &nbsp;(n &ne; &minus;1)</td><td class="m">x<sup>n+1</sup> / (n+1) + C</td></tr>
+					<tr><td class="m">1/x</td><td class="m">ln|x| + C</td></tr>
+					<tr><td class="m">e<sup>x</sup></td><td class="m">e<sup>x</sup> + C</td></tr>
+					<tr><td class="m">sin x</td><td class="m">&minus;cos x + C</td></tr>
+					<tr><td class="m">cos x</td><td class="m">sin x + C</td></tr>
+					<tr><td class="m">sec<sup>2</sup> x</td><td class="m">tan x + C</td></tr>
+					<tr><td class="m">sec x tan x</td><td class="m">sec x + C</td></tr>
+					<tr><td class="m">sec x</td><td class="m">ln|sec x + tan x| + C</td></tr>
+				</table>
+			</div>
+
+			<!-- ===== U-Substitution ===== -->
+			<div class="section" id="usub">
+				<h2>U-Substitution</h2>
+				<p>When the integral contains a function <b>and its derivative</b>, replace the inside
+				function with a new variable <i>u</i>. The integral becomes simpler, and at the end
+				you put the original expression back in place of <i>u</i>.</p>
+
+				<h3>Steps</h3>
+				<ol>
+					<li>Choose <i>u</i> (usually the inside function).</li>
+					<li>Differentiate to find <i>du</i> in terms of <i>dx</i>.</li>
+					<li>Rewrite the whole integral using only <i>u</i> and <i>du</i>.</li>
+					<li>Integrate, then substitute back.</li>
+				</ol>
+
+				<h3>Example</h3>
+				<div class="math">
+					<span class="int">&int;</span>
+					<span class="frac"><span>sec(ln x) &middot; tan(ln x)</span><span>x</span></span> dx
+				</div>
+				<p>Let <span class="m">u = ln x</span>. Then
+				<span class="m">du = <span class="frac"><span>1</span><span>x</span></span> dx</span>,
+				which is already in the integral.</p>
+				<div class="math">
+					<div>= <span class="int">&int;</span> sec u &middot; tan u du</div>
+					<div>= sec u + C</div>
+					<div class="answer">= sec(ln x) + C</div>
+				</div>
+			</div>
+
+			<!-- ===== By Parts ===== -->
+			<div class="section" id="parts">
+				<h2>Integration by Parts</h2>
+				<p>Used to integrate the <b>product</b> of two functions, for example
+				<span class="m">x cos x</span> or <span class="m">x<sup>2</sup> e<sup>&minus;x</sup></span>.</p>
+				<div class="math">
+					<span class="int">&int;</span> u dv = uv &minus; <span class="int">&int;</span> v du
+				</div>
+
+				<h3>Choosing u: ILATE</h3>
+				<p>Pick <i>u</i> as whichever function comes <b>first</b> in this list. The other
+				one becomes <i>dv</i>.</p>
+				<table>
+					<tr><th>Letter</th><th>Type</th><th>Example</th></tr>
+					<tr><td>I</td><td>Inverse trigonometric</td><td class="m">tan<sup>&minus;1</sup>x</td></tr>
+					<tr><td>L</td><td>Logarithmic</td><td class="m">ln x</td></tr>
+					<tr><td>A</td><td>Algebraic</td><td class="m">x, x<sup>2</sup></td></tr>
+					<tr><td>T</td><td>Trigonometric</td><td class="m">sin x, cos x</td></tr>
+					<tr><td>E</td><td>Exponential</td><td class="m">e<sup>x</sup></td></tr>
+				</table>
+
+				<h3>Example: &int; x cos x dx</h3>
+				<p><i>x</i> is Algebraic and <i>cos x</i> is Trigonometric, so A comes first:</p>
+				<div class="math">
+					<div>u = x &nbsp;&nbsp;&rArr;&nbsp;&nbsp; du = dx</div>
+					<div>dv = cos x dx &nbsp;&nbsp;&rArr;&nbsp;&nbsp; v = sin x</div>
+				</div>
+				<div class="math">
+					<div><span class="int">&int;</span> x cos x dx = x sin x &minus; <span class="int">&int;</span> sin x dx</div>
+					<div class="answer">= x sin x + cos x + C</div>
+				</div>
+
+				<h3>The table (tabular) method</h3>
+				<p>When <i>u</i> is a power of x, by parts has to be repeated several times. The
+				table method does all the steps at once:</p>
+				<ol>
+					<li>In the <b>u</b> column, keep differentiating until you reach 0.</li>
+					<li>In the <b>v</b> column, keep integrating the same number of times.</li>
+					<li>Multiply diagonally (each u with the v one row below) and give the
+					products alternating signs <b>+, &minus;, +, &minus; &hellip;</b></li>
+				</ol>
+
+				<h3>Example: &int; x<sup>2</sup> e<sup>&minus;x</sup> dx</h3>
+				<div class="figure-row">
+					<img class="figure" src="tableIntegral.jpg" alt="Handwritten table: u column x squared, 2x, 2, 0; v column e to the minus x, minus e to the minus x, e to the minus x, minus e to the minus x; diagonal arrows with signs plus, minus, plus">
+					<table>
+						<tr><th>Sign</th><th>u (differentiate)</th><th>v (integrate)</th></tr>
+						<tr><td>+</td><td class="m">x<sup>2</sup></td><td class="m">e<sup>&minus;x</sup></td></tr>
+						<tr><td>&minus;</td><td class="m">2x</td><td class="m">&minus;e<sup>&minus;x</sup></td></tr>
+						<tr><td>+</td><td class="m">2</td><td class="m">e<sup>&minus;x</sup></td></tr>
+						<tr><td></td><td class="m">0</td><td class="m">&minus;e<sup>&minus;x</sup></td></tr>
+					</table>
+				</div>
+				<p>Following the diagonal arrows:</p>
+				<div class="math">
+					<div>= (+)x<sup>2</sup>(&minus;e<sup>&minus;x</sup>) (&minus;)2x(e<sup>&minus;x</sup>) (+)2(&minus;e<sup>&minus;x</sup>) + C</div>
+					<div>= &minus;x<sup>2</sup>e<sup>&minus;x</sup> &minus; 2x e<sup>&minus;x</sup> &minus; 2e<sup>&minus;x</sup> + C</div>
+					<div class="answer">= &minus;e<sup>&minus;x</sup>(x<sup>2</sup> + 2x + 2) + C</div>
+				</div>
+			</div>
+
+			<!-- ===== Reduction formula ===== -->
+			<div class="section" id="reduction">
+				<h2>Reduction Formula</h2>
+				<p>A reduction formula writes the integral of a high power in terms of the integral of
+				a <b>lower</b> power. You use it again and again until the power is small enough to
+				integrate directly. For n &gt; 2:</p>
+
+				<h3>Powers of sin</h3>
+				<div class="math">
+					<span class="int">&int;</span> sin<sup>n</sup>x dx =
+					&minus;<span class="frac"><span>1</span><span>n</span></span> sin<sup>n&minus;1</sup>x cos x +
+					<span class="frac"><span>n &minus; 1</span><span>n</span></span>
+					<span class="int">&int;</span> sin<sup>n&minus;2</sup>x dx
+				</div>
+
+				<h3>Powers of cos</h3>
+				<div class="math">
+					<span class="int">&int;</span> cos<sup>n</sup>x dx =
+					<span class="frac"><span>1</span><span>n</span></span> cos<sup>n&minus;1</sup>x sin x +
+					<span class="frac"><span>n &minus; 1</span><span>n</span></span>
+					<span class="int">&int;</span> cos<sup>n&minus;2</sup>x dx
+				</div>
+
+				<h3>Example: &int; sin<sup>3</sup>x dx</h3>
+				<p>Use the sin formula with n = 3:</p>
+				<div class="math">
+					<div><span class="int">&int;</span> sin<sup>3</sup>x dx =
+						&minus;<span class="frac"><span>1</span><span>3</span></span> sin<sup>2</sup>x cos x +
+						<span class="frac"><span>2</span><span>3</span></span>
+						<span class="int">&int;</span> sin x dx</div>
+					<div>= &minus;<span class="frac"><span>1</span><span>3</span></span> sin<sup>2</sup>x cos x +
+						<span class="frac"><span>2</span><span>3</span></span>(&minus;cos x) + C</div>
+					<div class="answer">= &minus;<span class="frac"><span>1</span><span>3</span></span> sin<sup>2</sup>x cos x &minus;
+						<span class="frac"><span>2</span><span>3</span></span> cos x + C</div>
+				</div>
+			</div>
+
+			<!-- ===== Trigonometric substitution ===== -->
+			<div class="section" id="trigsub">
+				<h2>Trigonometric Substitution</h2>
+				<p>When an integral contains a square root of the form below, substitute x with a
+				trig function. A Pythagorean identity then removes the square root.</p>
+
+				<h3>The three substitutions</h3>
+				<table>
+					<tr><th>Expression</th><th>Substitute</th><th>Identity used</th></tr>
+					<tr><td class="m">&radic;(a<sup>2</sup> &minus; x<sup>2</sup>)</td><td class="m">x = a sin &theta;</td><td class="m">1 &minus; sin<sup>2</sup>&theta; = cos<sup>2</sup>&theta;</td></tr>
+					<tr><td class="m">&radic;(a<sup>2</sup> + x<sup>2</sup>)</td><td class="m">x = a tan &theta;</td><td class="m">1 + tan<sup>2</sup>&theta; = sec<sup>2</sup>&theta;</td></tr>
+					<tr><td class="m">&radic;(x<sup>2</sup> &minus; a<sup>2</sup>)</td><td class="m">x = a sec &theta;</td><td class="m">sec<sup>2</sup>&theta; &minus; 1 = tan<sup>2</sup>&theta;</td></tr>
+				</table>
+
+				<h3>Example</h3>
+				<div class="math">
+					<span class="int">&int;</span>
+					<span class="frac"><span>x<sup>2</sup></span><span>&radic;(5 + x<sup>2</sup>)</span></span> dx
+				</div>
+				<p>This is the form &radic;(a<sup>2</sup> + x<sup>2</sup>) with a = &radic;5, so let:</p>
+				<div class="math">
+					<div>x = &radic;5 tan &theta; &nbsp;&nbsp;&rArr;&nbsp;&nbsp; dx = &radic;5 sec<sup>2</sup>&theta; d&theta;</div>
+					<div>&radic;(5 + x<sup>2</sup>) = &radic;(5 + 5tan<sup>2</sup>&theta;) = &radic;5 sec &theta;</div>
+				</div>
+				<p>Substitute everything:</p>
+				<div class="math">
+					<div><span class="int">&int;</span>
+						<span class="frac"><span>5tan<sup>2</sup>&theta; &middot; &radic;5 sec<sup>2</sup>&theta;</span><span>&radic;5 sec &theta;</span></span> d&theta;
+						= 5 <span class="int">&int;</span> tan<sup>2</sup>&theta; sec &theta; d&theta;</div>
+					<div>= 5 <span class="int">&int;</span> (sec<sup>2</sup>&theta; &minus; 1) sec &theta; d&theta;
+						= 5 <span class="int">&int;</span> sec<sup>3</sup>&theta; d&theta; &minus; 5 <span class="int">&int;</span> sec &theta; d&theta;</div>
+				</div>
+				<p>Using the standard results (the first one comes from integration by parts):</p>
+				<div class="math">
+					<div><span class="int">&int;</span> sec<sup>3</sup>&theta; d&theta; =
+						<span class="frac"><span>1</span><span>2</span></span> sec &theta; tan &theta; +
+						<span class="frac"><span>1</span><span>2</span></span> ln|sec &theta; + tan &theta;|</div>
+					<div><span class="int">&int;</span> sec &theta; d&theta; = ln|sec &theta; + tan &theta;|</div>
+				</div>
+				<div class="math">
+					<div>= <span class="frac"><span>5</span><span>2</span></span> sec &theta; tan &theta; &minus;
+						<span class="frac"><span>5</span><span>2</span></span> ln|sec &theta; + tan &theta;| + C</div>
+				</div>
+
+				<h3>Converting back to x</h3>
+				<p>From <span class="m">tan &theta; = x / &radic;5</span>, draw a right triangle with
+				opposite side <b>x</b>, adjacent side <b>&radic;5</b> and hypotenuse
+				<b>&radic;(5 + x<sup>2</sup>)</b>. So:</p>
+				<div class="math">
+					<div>tan &theta; = <span class="frac"><span>x</span><span>&radic;5</span></span>
+						&nbsp;&nbsp;&nbsp;&nbsp; sec &theta; = <span class="frac"><span>&radic;(5 + x<sup>2</sup>)</span><span>&radic;5</span></span></div>
+				</div>
+				<div class="math">
+					<div>= <span class="frac"><span>5</span><span>2</span></span> &middot;
+						<span class="frac"><span>x&radic;(5 + x<sup>2</sup>)</span><span>5</span></span> &minus;
+						<span class="frac"><span>5</span><span>2</span></span>
+						ln<span class="big">|</span><span class="frac"><span>x + &radic;(5 + x<sup>2</sup>)</span><span>&radic;5</span></span><span class="big">|</span> + C</div>
+					<div class="answer">= <span class="frac"><span>x</span><span>2</span></span>&radic;(5 + x<sup>2</sup>) &minus;
+						<span class="frac"><span>5</span><span>2</span></span> ln|x + &radic;(5 + x<sup>2</sup>)| + C</div>
+				</div>
+				<p>The &minus;<span class="frac"><span>5</span><span>2</span></span>ln(1/&radic;5) part
+				is just a number, so it is absorbed into the constant C.</p>
+			</div>
+
+			<!-- ===== Partial fractions ===== -->
+			<div class="section" id="partial">
+				<h2>Partial Fractions</h2>
+				<p>A complicated fraction can be split into a sum of simpler fractions that are
+				each easy to integrate. The form of each piece depends on the factors in the
+				denominator:</p>
+				<table>
+					<tr><th>Factor in denominator</th><th>Partial fraction</th></tr>
+					<tr><td class="m">(x + a)</td><td class="m">A / (x + a)</td></tr>
+					<tr><td class="m">(x + a)<sup>2</sup></td><td class="m">A / (x + a) + B / (x + a)<sup>2</sup></td></tr>
+					<tr><td class="m">(ax<sup>2</sup> + bx + c) &nbsp;(does not factor nicely)</td><td class="m">(Ax + B) / (ax<sup>2</sup> + bx + c)</td></tr>
+				</table>
+
+				<h3>Example</h3>
+				<div class="math">
+					<span class="int">&int;</span>
+					<span class="frac"><span>1 + x</span><span>(3 &minus; x<sup>2</sup>)(x + 2)<sup>2</sup></span></span> dx
+				</div>
+
+				<h3>Step 1: Set up the fractions</h3>
+				<div class="math">
+					<span class="frac"><span>1 + x</span><span>(3 &minus; x<sup>2</sup>)(x + 2)<sup>2</sup></span></span> =
+					<span class="frac"><span>Ax + B</span><span>3 &minus; x<sup>2</sup></span></span> +
+					<span class="frac"><span>C</span><span>x + 2</span></span> +
+					<span class="frac"><span>D</span><span>(x + 2)<sup>2</sup></span></span>
+				</div>
+				<p>Multiply both sides by the whole denominator:</p>
+				<div class="math">
+					1 + x = (Ax + B)(x + 2)<sup>2</sup> + C(3 &minus; x<sup>2</sup>)(x + 2) + D(3 &minus; x<sup>2</sup>)
+				</div>
+
+				<h3>Step 2: Find the constants</h3>
+				<p>Put <b>x = &minus;2</b> (this makes the first two terms 0):</p>
+				<div class="math">
+					<div>1 &minus; 2 = D(3 &minus; 4) &nbsp;&nbsp;&rArr;&nbsp;&nbsp; &minus;1 = &minus;D &nbsp;&nbsp;&rArr;&nbsp;&nbsp; <b>D = 1</b></div>
+				</div>
+				<p>Expand and compare the coefficients of each power of x:</p>
+				<div class="math">
+					<div>x<sup>3</sup>: &nbsp; A &minus; C = 0</div>
+					<div>x<sup>2</sup>: &nbsp; 4A + B &minus; 2C &minus; D = 0</div>
+					<div>x<sup>1</sup>: &nbsp; 4A + 4B + 3C = 1</div>
+					<div>x<sup>0</sup>: &nbsp; 4B + 6C + 3D = 1</div>
+				</div>
+				<p>Solving these with D = 1 gives:</p>
+				<div class="math">
+					<div><b>A = 3, &nbsp; B = &minus;5, &nbsp; C = 3, &nbsp; D = 1</b></div>
+				</div>
+				<div class="math">
+					<span class="frac"><span>1 + x</span><span>(3 &minus; x<sup>2</sup>)(x + 2)<sup>2</sup></span></span> =
+					<span class="frac"><span>3x &minus; 5</span><span>3 &minus; x<sup>2</sup></span></span> +
+					<span class="frac"><span>3</span><span>x + 2</span></span> +
+					<span class="frac"><span>1</span><span>(x + 2)<sup>2</sup></span></span>
+				</div>
+
+				<h3>Step 3: Integrate each part</h3>
+				<div class="math">
+					<div><span class="int">&int;</span> <span class="frac"><span>3x</span><span>3 &minus; x<sup>2</sup></span></span> dx
+						= &minus;<span class="frac"><span>3</span><span>2</span></span> ln|3 &minus; x<sup>2</sup>|</div>
+					<div><span class="int">&int;</span> <span class="frac"><span>&minus;5</span><span>3 &minus; x<sup>2</sup></span></span> dx
+						= &minus;<span class="frac"><span>5</span><span>2&radic;3</span></span>
+						ln<span class="big">|</span><span class="frac"><span>&radic;3 + x</span><span>&radic;3 &minus; x</span></span><span class="big">|</span></div>
+					<div><span class="int">&int;</span> <span class="frac"><span>3</span><span>x + 2</span></span> dx = 3 ln|x + 2|</div>
+					<div><span class="int">&int;</span> <span class="frac"><span>1</span><span>(x + 2)<sup>2</sup></span></span> dx
+						= &minus;<span class="frac"><span>1</span><span>x + 2</span></span></div>
+				</div>
+
+				<h3>Answer</h3>
+				<div class="math">
+					<div class="answer">= &minus;<span class="frac"><span>3</span><span>2</span></span> ln|3 &minus; x<sup>2</sup>|
+						&minus; <span class="frac"><span>5</span><span>2&radic;3</span></span>
+						ln<span class="big">|</span><span class="frac"><span>&radic;3 + x</span><span>&radic;3 &minus; x</span></span><span class="big">|</span>
+						+ 3 ln|x + 2| &minus; <span class="frac"><span>1</span><span>x + 2</span></span> + C</div>
+				</div>
+			</div>
+
+			<!-- ===== Shown when no topic is selected (must stay last) ===== -->
+			<div class="welcome">
+				<h2>Welcome to Calculus &amp; Geometry</h2>
+				<p>These lessons cover the main techniques of <b>integration</b>, each with a fully
+				worked example.</p>
+				<p>Pick a topic from the menu on the left to get started:</p>
+				<ul>
+					<li><b>Integration basic law</b>: when the inside's derivative is outside</li>
+					<li><b>U-Substitution</b>: swapping the inside function for u</li>
+					<li><b>By Parts</b>: integrating a product, plus the table method</li>
+					<li><b>Reduction formula</b>: high powers of sin and cos</li>
+					<li><b>Trigonometric substitution</b>: removing square roots</li>
+					<li><b>Partial Fraction</b>: splitting a fraction into simple pieces</li>
+				</ul>
+			</div>
+
 		</div>
 	</div>
 </body>
