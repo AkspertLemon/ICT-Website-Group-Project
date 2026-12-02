@@ -11,7 +11,7 @@ body {
     min-height: 100%;
     font-family: 'Inter', Arial, sans-serif;
     color: #111;
-    /* doodle pattern (transparent PNG) over a yellow glow at the top fading to green-grey edges */
+    /* Background */
     background:
         url("BG.png") repeat,
         radial-gradient(ellipse at top, #f0dc96 0%, #c4c495 35%, #85a59a 75%);
@@ -72,7 +72,7 @@ body {
     background-color: #c8c8c8;
 }
 
-/* back to home button, pushed to the bottom of the sidebar */
+/* back to home button*/
 .home-button {
     display: block;
     margin: auto 5px 6px 5px;
@@ -151,13 +151,7 @@ th {
     background-color: #c4c4c4;
 }
 
-/*
-   Switching topics without JavaScript:
-   each topic button links to "#id" of a section. The section whose id
-   matches the address (#id) becomes the :target and is shown.
-   The welcome section sits after the topic sections, so it is hidden
-   whenever one of them is the target.
-*/
+
 .section {
     display: none;
     scroll-margin-top: 40px;
@@ -171,8 +165,8 @@ th {
     display: none;
 }
 
-/* ===== maths formatting ===== */
-/* a block of worked maths, one step per line */
+/* maths formatting */
+
 .math {
     margin: 12px 0;
     padding: 12px 20px;
